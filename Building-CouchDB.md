@@ -61,7 +61,7 @@ i)  _When following the steps below please use a standard permission user unless
     ```
     
 
-    On SLES 12/12-SP1:
+    On SLES 12-SP1:
     
     ```
     sudo zypper install gcc-c++
@@ -149,7 +149,7 @@ https://bugzilla.mozilla.org/attachment.cgi?id=517107&action=diff)_
   _**NOTE:** Steps 1 & 2 within the following Erlang instruction links should be ignored ( as we have already covered those steps earlier in this recipe )._
 
       cd /<source_root>/
-  - For 12/12-SP1, build & install Erlang according to the instructions in [Building Erlang on SLES12](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-SLES12 "Building Erlang on SLES12").
+  - For 12-SP1, build & install Erlang according to the instructions in [Building Erlang on SLES12](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-SLES12 "Building Erlang on SLES12").
   - For 7.1/7.2, build & install Erlang according to the instructions in [Building Erlang on RHEL7](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-RHEL7 "Building Erlang on RHEL7").
 
   - For Ubuntu
