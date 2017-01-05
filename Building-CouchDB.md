@@ -12,12 +12,12 @@
 <!---DISTRO:SLES 12:1.6.1--->
 <!---DISTRO:Ubuntu 16.x:Distro--->
 
-#Building Couchdb
-Below versions of Couchdb are available in respective distributions at the time of this recipe creation:
+#Building CouchDB
+Below versions of CouchDB are available in respective distributions at the time of this recipe creation:
 
 * Ubuntu 16.04 has  1.6.0
 
-The instructions provided below specify the steps to build Couchdb Version 2.0.0 on IBM z Systems for RHEL 7.1/7.2, SLES 12-SP1 and Ubuntu16.04.
+The instructions provided below specify the steps to build CouchDB Version 2.0.0 on IBM z Systems for RHEL 7.1/7.2, SLES 12-SP1 and Ubuntu16.04.
 
 ### _**General Note:**_
 i)  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +29,7 @@ i)  _When following the steps below please use a standard permission user unless
   -- Instructions for building PhantomJS can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS)
   
 
-### Building and Installing Couchdb
+### Building and Installing CouchDB
 1. First, install the build dependencies
 
 
@@ -206,7 +206,7 @@ https://bugzilla.mozilla.org/attachment.cgi?id=517107&action=diff)_
     export LD_LIBRARY_PATH=/usr/lib
     make		
     ```
-10. Installing couchdb
+10. Installing CouchDB
 
     ``` 
     sudo make install
@@ -220,7 +220,7 @@ https://bugzilla.mozilla.org/attachment.cgi?id=517107&action=diff)_
    _**Note:** Three test case failures from module `test/couch_compress_tests.erl` at Line 35,49 & 51 are observed and investigation is in progress_
 
 
-13. Verify Couchdb by starting the server
+13. Verify CouchDB by starting the server
 
     ```
     sudo /<source_root>/couchdb/dev/run &
