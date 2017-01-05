@@ -167,14 +167,14 @@ https://bugzilla.mozilla.org/attachment.cgi?id=517107&action=diff)_
 
      * CouchDB requires `rebar`, build it from source by running:
 
-        cd /<source_root>/
-        git clone git://github.com/rebar/rebar.git
-        cd /<source_root>/rebar
-        ./bootstrap
+            cd /<source_root>/
+            git clone git://github.com/rebar/rebar.git
+            cd /<source_root>/rebar
+            ./bootstrap
 
     * The bootstrap command produces an Erlang escript named rebar. Copy it into a directory in your `$PATH`:
 
-        sudo cp /<source_root>/rebar/rebar /usr/local/bin/
+            sudo cp /<source_root>/rebar/rebar /usr/local/bin/
 		
 6. Install Autoconf-archive
 
