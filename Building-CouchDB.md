@@ -25,7 +25,7 @@ i)  _When following the steps below please use a standard permission user unless
 ### Prerequisites
   * NodeJS v6.9.0(SLES 12/12-SP1, RHEL 7.1/7.2 & Ubuntu 16.04)
   -- Download NodeJS v6.9.2 binary from [NodeJS 6.9.0](https://developer.ibm.com/node/sdk/#v6) and follow the instructions as per given in the link
-  * PhantomJS (RHEL 7.2/7.3 & SLES 12-SP1/12-SP2)
+  * PhantomJS (RHEL 7.1/7.2 & SLES 12-SP1/12-SP2)
   -- Instructions for building PhantomJS can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS)
   
 
