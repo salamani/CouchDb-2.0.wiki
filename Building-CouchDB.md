@@ -217,6 +217,10 @@ https://bugzilla.mozilla.org/attachment.cgi?id=517107&action=diff)_
     make check
      ````
 
+   _**Note:** Three test case failures from module `test/couch_compress_tests.erl` at Line 35,49 & 51 are observed and investigation is in progress
+ _
+
+
 13. Verify Couchdb by starting the server
 
     ```
