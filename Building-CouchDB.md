@@ -17,7 +17,7 @@ Below versions of Couchdb are available in respective distributions at the time 
 
 * Ubuntu 16.04 has  1.6.0
 
-The instructions provided below specify the steps to build Couchdb Version 2.0.0 on Linux on the IBM z Systems for RHEL /7.1/7.2, SLES 12/12-SP1 and Ubuntu16.04.
+The instructions provided below specify the steps to build Couchdb Version 2.0.0 on IBM z Systems for RHEL 7.1/7.2, SLES 12/12-SP1 and Ubuntu16.04.
 
 ### _**General Note:**_
 i)  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -165,14 +165,14 @@ https://bugzilla.mozilla.org/attachment.cgi?id=517107&action=diff)_
 
 5. Build and install Rebar
 
-     *) CouchDB requires `rebar`, build it from source by running:
+     * CouchDB requires `rebar`, build it from source by running:
 
         cd /<source_root>/
         git clone git://github.com/rebar/rebar.git
         cd /<source_root>/rebar
         ./bootstrap
 
-    *) The bootstrap command produces an Erlang escript named rebar. Copy it into a directory in your `$PATH`:
+    * The bootstrap command produces an Erlang escript named rebar. Copy it into a directory in your `$PATH`:
 
         sudo cp /<source_root>/rebar/rebar /usr/local/bin/
 		
