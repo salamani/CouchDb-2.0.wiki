@@ -17,15 +17,15 @@ Below versions of Couchdb are available in respective distributions at the time 
 
 * Ubuntu 16.04 has  1.6.0
 
-The instructions provided below specify the steps to build Couchdb Version 2.0.0 on IBM z Systems for RHEL 7.1/7.2, SLES 12/12-SP1 and Ubuntu16.04.
+The instructions provided below specify the steps to build Couchdb Version 2.0.0 on IBM z Systems for RHEL 7.1/7.2, SLES 12-SP1 and Ubuntu16.04.
 
 ### _**General Note:**_
 i)  _When following the steps below please use a standard permission user unless otherwise specified._
 
 ### Prerequisites
-  * NodeJS v6.9.0(SLES 12/12-SP1, RHEL 7.1/7.2 & Ubuntu 16.04)
+  * NodeJS v6.9.0(SLES 12-SP1, RHEL 7.1/7.2 & Ubuntu 16.04)
   -- Download NodeJS v6.9.2 binary from [NodeJS 6.9.0](https://developer.ibm.com/node/sdk/#v6) and follow the instructions as per given in the link
-  * PhantomJS (RHEL 7.1/7.2 & SLES 12-SP1/12-SP2)
+  * PhantomJS (RHEL 7.1/7.2 & SLES 12-SP1)
   -- Instructions for building PhantomJS can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS)
   
 
@@ -40,7 +40,7 @@ i)  _When following the steps below please use a standard permission user unless
 
 
 
-    SLES 12/12-SP1
+    SLES 12-SP1
 
         sudo zypper install libicu-devel libcurl4 libcurl-devel git wget mozilla-nspr mozilla-nspr-devel autoconf213 zip fontconfig fontconfig-devel pkg-config libasound2 yasm tar make gtk2-devel libXt-devel libIDL-2-0 libidl-devel libfreetype6 libgstreamer-1_0-0 dbus-1-devel dbus-1-glib-devel libnotify4 libnotify-devel python wget perl perl-base java-1_7_1-ibm java-1_7_1-ibm-devel libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel libtool pkg-config curl
 
