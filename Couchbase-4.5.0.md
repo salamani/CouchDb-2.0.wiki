@@ -27,6 +27,7 @@ _**General Notes:**_
      
 		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake svn autoconf libbz2-devel bzip2-devel
 
+
     
 *	SLES (12, 12-SP1, 12-SP2)
 
@@ -35,7 +36,11 @@ _**General Notes:**_
        
 *   Ubuntu (16.04,16.10)
  
-        sudo apt-get install wget tar git g++ make curl libssl-dev libevent-dev libcurl4-openssl-dev libicu-dev libsnappy-dev ncurses-dev openssl libiodbc2-dev cmake svn autoconf
+        sudo apt-get install git subversion make tar wget python gcc-4.8 g++-4.8 curl libssl-dev libevent-dev libcurl4-openssl-dev libsnappy-dev ncurses-dev openssl cmake autoconf libncurses-dev unixodbc unixodbc-dev libssl-dev
+        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 40
+        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 40
+        sudo update-alternatives --config gcc
+        sudo update-alternatives --config g++
 
 
 	Install java using the below link **(Ubuntu 16.04/16.10 Only)**
@@ -47,10 +52,69 @@ _**General Notes:**_
 		export JAVA_HOME=<path_to_java_installation_directory>
 		export PATH=$JAVA_HOME/bin:$PATH
 
+* For RHEL 6.8, install following additional dependencies:
+
+    * **gcc**(4.8.2)
+
+      ```bash
+      wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
+      bunzip2  gcc-4.8.2.tar.bz2
+      tar xvf gcc-4.8.2.tar
+      cd gcc-4.8.2
+      ./contrib/download_prerequisites
+      mkdir build
+      cd build/
+      ../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/opt/gcc4.8
+      make && sudo make install
+      export PATH=/opt/gcc4.8/bin:$PATH
+      export LD_LIBRARY_PATH=/opt/gcc4.8/lib64/:$LD_LIBRARY_PATH  
+      sudo sh -c "echo '/opt/gccgo/lib64' >> /etc/ld.so.conf.d/gccgo.conf"  
+      sudo /sbin/ldconfig  
+      gcc --version
+      ```
+
+    * **git**(2.0.0)
+
+      ```bash
+      sudo yum install -y curl-devel expat-devel gettext-devel openssl-devel perl-devel zlib-devel  
+      wget https://www.kernel.org/pub/software/scm/git/git-2.0.0.tar.gz  
+      tar xvzf git-2.0.0.tar.gz  
+      cd git-2.0.0  
+      ./configure --prefix=/usr && make && sudo make install  
+      git --version  
+      ```
+
+    * **libevent**(2.0.22)
+
+      ```bash
+      git clone https://github.com/libevent/libevent.git
+      cd libevent/
+      git checkout release-2.0.22-stable
+      ACLOCAL="aclocal -I /usr/share/aclocal" autoreconf -if
+      ./autogen.sh && ./configure && make && sudo make install
+      ```
 		
 **Other dependencies**
 
   *	To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe
+
+  *  To install Python 2.7.12, follow the steps given below: (RHEL 6.8 , SLES 12/12-SP1/12-SP2)
+     
+      ```bash
+
+       sudo yum install -y gcc gcc-c++ make ncurses patch xz xz-devel wget tar
+       wget https://www.python.org/ftp/python/2.7.12/Python-2.7.12.tar.xz
+       tar -xvf Python-2.7.12.tar.xz
+       cd Python-2.7.12
+       ./configure --prefix=/usr/local --exec-prefix=/usr/local
+       make && sudo make install
+       sudo mv /usr/bin/python /usr/bin/python_old
+       sudo ln -s <python-2.7.12-build-location>/bin/python /usr/bin/  
+       python -V  
+      ```    
+      _**Note:** ```python -V``` should show ```2.7.12```._
+
+
 
   *   To install Erlang 17.4, follow the steps given below:
    
@@ -63,7 +127,7 @@ _**General Notes:**_
 	  make
 	  sudo make install
       ```	  
-  * To install CMake 3.5, follow the steps given below:
+  * To install CMake 3.5 (Only for RHEL & SLES distributions), follow the steps given below:
    
       ```bash
       wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz && \
@@ -86,7 +150,7 @@ _**General Notes:**_
     'name': 'v8', \
     'url': '$repo_url@$repo_branch' \
     }]"
-    client gclient sync
+    gclient sync
     cd v8
     make -j4 s390x GYPFLAGS="-Dv8_use_external_startup_data=0" library=shared i18nsupport=off
     make -j4 s390x GYPFLAGS="-Dv8_use_external_startup_data=0 -Dcomponent=shared_library"  i18nsupport=off
@@ -133,68 +197,7 @@ _**General Notes:**_
     sudo make install
     ```
 
-
-  * For RHEL 6.8, install following additional dependencies:
-
-    * **gcc**(4.8.2)
-
-      ```bash
-      wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-      bunzip2  gcc-4.8.2.tar.bz2
-      tar xvf gcc-4.8.2.tar
-      cd gcc-4.8.2
-      ./contrib/download_prerequisites
-      mkdir build
-      cd build/
-      ../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/opt/gcc4.8
-      make && sudo make install
-      export PATH=/opt/gcc4.8/bin:$PATH
-      export LD_LIBRARY_PATH=/opt/gcc4.8/lib64/:$LD_LIBRARY_PATH  
-      sudo sh -c "echo '/opt/gccgo/lib64' >> /etc/ld.so.conf.d/gccgo.conf"  
-      sudo /sbin/ldconfig  
-      gcc --version
-      ```
-
-    * **git**(2.0.0)
-
-      ```bash
-      sudo yum install -y curl-devel expat-devel gettext-devel openssl-devel perl-devel zlib-devel  
-      wget https://www.kernel.org/pub/software/scm/git/git-2.0.0.tar.gz  
-      tar xvzf git-2.0.0.tar.gz  
-      cd git-2.0.0  
-      ./configure --prefix=/usr && make && sudo make install  
-      git --version  
-      ```
-
-    * **libevent**(2.0.22)
-
-      ```bash
-      git clone https://github.com/libevent/libevent.git
-      cd libevent/
-      git checkout release-2.0.22-stable
-      ACLOCAL="aclocal -I /usr/share/aclocal" autoreconf -if
-      ./autogen.sh && ./configure && make && sudo make install
-      ```
-
-    * **Python**(2.7.12)
-      * Please refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x) recipe to build Python 2.7.12
-      * Couchbase 4.5.0 has a dependency on Python 2.7.12:  
-      ```bash
-        sudo mv /usr/bin/python /usr/bin/python_old
-        sudo ln -s <python-2.7.12-build-location>/bin/python /usr/bin/  
-        python -V  
-      ```    
-      _**Note:** ```python -V``` should show ```2.7.12```._
-
-#### Step 2 : Update configuration to use gcc-6 and g++-6 **(Ubuntu 16.10 Only)**    
-     
-	  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 40
-	  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 40
-	  sudo update-alternatives --config gcc
-	  sudo update-alternatives --config g++
-	  export PATH=$PATH:/usr/local/go/bin
-		
-#### Step 3 : Download the Repo tool
+#### Step 2 : Download the Repo tool
 
 *   Download the Repo tool using cURL tool and ensure that it has execute permissions
         
@@ -204,7 +207,7 @@ _**General Notes:**_
 		chmod a+x repo
       ```	
             
-#### Step 4 : Build, install and test Couchbase
+#### Step 3 : Build, install and test Couchbase
 
 *	Create a directory couchbase
 
@@ -256,6 +259,7 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
 3. `/<source_root>/couchbase/couchstore/src/views/bin/couch_view_file_merger.c`
 
  ```diff
+@@ -35,7 +35,7 @@
      MERGE_FILE_TYPE_ID_BTREE = 'i',
      MERGE_FILE_TYPE_MAPREDUCE_VIEW = 'v',
      MERGE_FILE_TYPE_SPATIAL = 's'
@@ -264,7 +268,6 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
 
 
  int main(int argc, char *argv[])
-
  ```
 
 4. `/<source_root>/couchbase/forestdb/utils/debug.cc`
@@ -284,7 +287,7 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
 5. `/<source_root>/couchbase/platform/CMakeLists.txt`
 
  ```diff
- @@ -134,7 +134,6 @@ ADD_LIBRARY(platform SHARED ${PLATFORM_FILES}
+@@ -134,7 +134,6 @@ ADD_LIBRARY(platform SHARED ${PLATFORM_FILES}
                              src/cbassert.c
                              src/checked_snprintf.cc
                              src/crc32c.cc
@@ -298,6 +301,7 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
 6. `/<source_root>/couchbase/platform/include/platform/crc32c.h `
  
  ```diff
+@@ -39,7 +39,7 @@
  // To fix will require refactoring to hide the X86 dependencies when
  // built on another platform.
  //
